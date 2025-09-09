@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URtech Prodotti</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@303;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Variabili */
+        :root {
+            --bg-dark: #121212; /* Nero ancora più profondo */
+            --bg-card: #1e1e1e; /* Grigio scuro per le schede */
+            --text-light: #e0e0e0;
+            --text-muted: #b0b0b0;
+            --accent-gold: #FFD700; /* Oro */
+            --accent-gold-hover: #e6c200;
+            --border-color: #333;
+        }
+
+        /* Stili Generali */
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Intestazione / Barra di navigazione */
+        .header {
+            background-color: var(--bg-card);
+            padding: 20px 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            margin-bottom: 50px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 2.8em;
+            color: var(--accent-gold);
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--text-light);
+            font-weight: 600;
+            font-size: 2.2em;
+        }
+
+        /* Griglia Prodotti Principale */
+        #product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .product-card {
+            background-color: var(--bg-card);
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            text-align: center;
+            transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+            border-color: var(--accent-gold);
+        }
+
+        .product-card-image {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .product-card-info {
+            padding: 30px;
+        }
+
+        .product-card-info h3 {
+            margin-top: 0;
+            margin-bottom: 12px;
+            color: var(--accent-gold);
+            font-weight: 600;
+            font-size: 1.6em;
+        }
+
+        .product-card-info p {
+            font-size: 1em;
+            color: var(--text-muted);
+            margin-bottom: 25px;
+            min-height: 4.5em;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Stile pulsante Oro */
+        .view-details-btn {
+            background-color: var(--accent-gold);
+            color: var(--bg-dark);
+            padding: 14px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            font-size: 1.1em;
+            box-shadow: 0 3px 10px rgba(255, 215, 0, 0.2);
+        }
+
+        .view-details-btn:hover {
+            background-color: var(--accent-gold-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        /* Pagina Dettaglio Prodotto */
+        #product-detail {
+            display: none;
+            background-color: var(--bg-card);
+            border-radius: 15px;
+            padding: 50px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+            max-width: 1000px;
+            margin: 0 auto;
+            border: 1px solid var(--border-color);
+        }
+
+        .back-btn {
+            background-color: var(--accent-gold);
+            color: var(--bg-dark);
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+            margin-bottom: 40px;
+            display: inline-block;
+            font-weight: 600;
+            box-shadow: 0 3px 10px rgba(255, 215, 0, 0.2);
+        }
+
+        .back-btn:hover {
+            background-color: var(--accent-gold-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+        }
+        
+        .product-gallery {
+            display: grid;
+            grid-template-columns: 1fr 2.5fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .main-image-container {
+            max-height: 600px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #222;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            padding: 10px;
+        }
+        
+        .main-image {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        .thumbnail-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            overflow-y: auto;
+            max-height: 600px;
+            padding-right: 5px;
+        }
+
+        .thumbnail {
+            width: 100%;
+            border-radius: 10px;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: border-color 0.3s ease, transform 0.2s ease;
+            opacity: 0.85;
+        }
+        .thumbnail.active, .thumbnail:hover {
+            border-color: var(--accent-gold);
+            transform: scale(1.03);
+            opacity: 1;
+        }
+
+        .product-detail-info h2 {
+            text-align: left;
+            margin-top: 0;
+            color: var(--accent-gold);
+            font-weight: 700;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .product-detail-info p {
+            font-size: 1.2em;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+        }
+        
+        .buy-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: flex-start;
+        }
+
+        .buy-btn, .contact-btn {
+            font-size: 1.2em;
+            font-weight: 700;
+            padding: 18px 35px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .buy-btn {
+            background-color: #FFD700;
+            color: var(--bg-dark);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .buy-btn:hover {
+            background-color: #e6c200;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 215, 0, 0.4);
+        }
+
+        .contact-btn {
+            background-color: #000000;
+            color: #ffffff;
+            border: 2px solid #ffffff;
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.1);
+        }
+
+        .contact-btn:hover {
+            background-color: #222222;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+            .product-gallery {
+                grid-template-columns: 1fr;
+            }
+            .main-image-container {
+                max-height: 350px;
+            }
+            .thumbnail-container {
+                flex-direction: row;
+                overflow-x: auto;
+                overflow-y: hidden;
+                padding-bottom: 15px;
+                max-height: none;
+            }
+            .thumbnail {
+                min-width: 100px;
+                height: 80px;
+                object-fit: cover;
+            }
+            #product-detail {
+                padding: 25px;
+            }
+            .product-detail-info h2 {
+                font-size: 2em;
+            }
+            .product-detail-info p {
+                font-size: 1.1em;
+            }
+            .buy-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .buy-btn, .contact-btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>URtech</h1>
+</div>
+
+<div class="container" id="main-view">
+    <h2>I Nostri Prodotti all'Avanguardia</h2>
+    <div id="product-grid">
+        </div>
+</div>
+
+<div class="container" id="product-detail">
+    <button class="back-btn" onclick="showMainView()">← Torna ai Prodotti</button>
+    <div class="product-gallery">
+        <div class="thumbnail-container" id="thumbnail-container">
+            </div>
+        <div class="main-image-container">
+            <img id="main-product-image" class="main-image" src="" alt="Immagine Principale Prodotto">
+        </div>
+    </div>
+    <div class="product-detail-info">
+        <h2 id="product-name"></h2>
+        <p id="product-description"></p>
+        <div class="buy-buttons">
+            <a id="contact-tiktok-btn" href="https://www.tiktok.com/@URtech" target="_blank" class="contact-btn">Contattaci su TikTok</a>
+            <a id="buy-vinted-btn" href="" target="_blank" class="buy-btn">Acquista su Vinted</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    // --- Dati Prodotto: MODIFICA QUESTA SEZIONE ---
+    const products = [
+        {
+            id: 1,
+            name: "UR Projector",
+            description: "Scopri la prossima generazione di home entertainment con il proiettore UR Projector. La sua interfaccia olografica e il processore neurale offrono un'esperienza visiva senza precedenti. Perfetto per professionisti, gamer e amanti del cinema.",
+            images: [
+                "https://storage.googleapis.com/catalog-pictures-carrefour-es/catalog/pictures/hd_510x_/8413356365310_1.jpg",
+                "https://m.media-amazon.com/images/I/71y2ErJ+OlL._AC_SL1500_.jpg",
+                "https://img.joomcdn.net/f1eb28bea89105dd0996da985420e4e911e11bf5_1024_1024.jpeg"
+            ],
+            vintedLink: "https://www.vinted.it/user/YOUR_VINTED_USERNAME_1"
+        },
+        {
+            id: 2,
+            name: "UR36",
+            description: "Ideale per il gaming portatile ovunque e in qualsiasi momento. Include oltre 15.000 giochi preinstallati. Non è necessaria una connessione WiFi: basta accendere e giocare. Rivivi i giochi della tua infanzia",
+            images: [
+                "https://mx2games.com/wp-content/uploads/2023/11/a-152.jpg",
+                "https://www.geekmaxi.com/img/product_description_g/4943/4943_2.jpg",
+                "https://cdnx.jumpseller.com/juega-retro/image/55822297/resize/610/610?1730123524"
+            ],
+            vintedLink: "https://www.vinted.it/user/YOUR_VINTED_USERNAME_2"
+        },
+        {
+            id: 3,
+            name: "UR Game Stick",
+            description: "Console retrò stick HDMI con 2 controller inclusi e oltre 10.000 giochi. Perfetta per grande e piccoli.",
+            images: [
+                "https://www.consoleservice.it/wp-content/uploads/2022/12/GAME-STICK-LITE.jpg",
+                "https://omniretro.com/wp-content/uploads/2024/06/gamestick-lite.jpg",
+                "https://m.media-amazon.com/images/I/61rdZnewkOL.jpg"
+            ],
+            vintedLink: "https://www.vinted.it/user/YOUR_VINTED_USERNAME_3"
+        }
+    ];
+
+    // --- Logica JavaScript Principale ---
+    const productGrid = document.getElementById('product-grid');
+    const mainView = document.getElementById('main-view');
+    const productDetailView = document.getElementById('product-detail');
+    const mainProductImage = document.getElementById('main-product-image');
+    const thumbnailContainer = document.getElementById('thumbnail-container');
+    const productName = document.getElementById('product-name');
+    const productDescription = document.getElementById('product-description');
+    const buyVintedBtn = document.getElementById('buy-vinted-btn');
+
+    function renderProductCards() {
+        productGrid.innerHTML = '';
+        products.forEach(product => {
+            const card = document.createElement('div');
+            card.classList.add('product-card');
+            card.setAttribute('data-id', product.id);
+            card.innerHTML = `
+                <img src="${product.images[0]}" alt="${product.name}" class="product-card-image">
+                <div class="product-card-info">
+                    <h3>${product.name}</h3>
+                    <p>${product.description.substring(0, 100)}...</p>
+                    <button class="view-details-btn">Scopri di più</button>
+                </div>
+            `;
+            card.querySelector('.view-details-btn').addEventListener('click', () => showProductDetail(product.id));
+            productGrid.appendChild(card);
+        });
+    }
+
+    function showProductDetail(id) {
+        const product = products.find(p => p.id === id);
+        if (!product) return;
+
+        // Nascondi la vista principale, mostra la vista dettagli
+        mainView.style.display = 'none';
+        productDetailView.style.display = 'block';
+        
+        // Aggiorna i dettagli del prodotto
+        productName.textContent = product.name;
+        productDescription.textContent = product.description;
+        buyVintedBtn.href = product.vintedLink;
+
+        // Aggiorna la galleria di immagini
+        thumbnailContainer.innerHTML = '';
+        product.images.forEach((image, index) => {
+            const thumbnail = document.createElement('img');
+            thumbnail.src = image;
+            thumbnail.classList.add('thumbnail');
+            thumbnail.setAttribute('data-index', index);
+            thumbnail.alt = `Miniatura ${index + 1} per ${product.name}`;
+            thumbnail.addEventListener('click', () => changeMainImage(image, index));
+            thumbnailContainer.appendChild(thumbnail);
+        });
+        
+        // Imposta l'immagine principale iniziale
+        changeMainImage(product.images[0], 0);
+        window.scrollTo(0, 0); // Scorri in cima quando si apre la pagina dei dettagli
+    }
+
+    function changeMainImage(imageSrc, index) {
+        mainProductImage.src = imageSrc;
+        
+        // Rimuovi la classe 'active' da tutte le miniature e aggiungila a quella corrente
+        document.querySelectorAll('.thumbnail').forEach(thumb => thumb.classList.remove('active'));
+        const activeThumbnail = document.querySelector(`.thumbnail[data-index="${index}"]`);
+        if (activeThumbnail) {
+             activeThumbnail.classList.add('active');
+        }
+    }
+
+    function showMainView() {
+        mainView.style.display = 'block';
+        productDetailView.style.display = 'none';
+        window.scrollTo(0, 0); // Scorri in cima quando si torna alla vista principale
+    }
+
+    // Caricamento iniziale della pagina
+    document.addEventListener('DOMContentLoaded', renderProductCards);
+</script>
+
+</body>
+</html>
